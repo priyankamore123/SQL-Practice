@@ -1,0 +1,273 @@
+-- =====================================================================================
+-- Project      : Ecommerce Analytics
+-- File Name    : 04_SQL_Basics_Industry_Interview_Questions.sql
+-- Purpose      : Industry-Level SQL Practice and Interview Preparation
+-- Database     : Ecommerce_Analytics
+-- Topics       : SELECT, FROM, WHERE, AND, OR, NOT, ORDER BY, LIMIT, DISTINCT
+-- =====================================================================================
+-- SELECT DATABASE
+-- =====================================================================================
+
+	USE Ecommerce_Analytics;
+    
+-- =====================================================================================
+-- Q1. Customer Data Quality Investigation
+-- =====================================================================================
+-- Scenario: The company wants to identify incomplete customer profiles.
+--
+-- Find customers who satisfy ALL the following conditions:
+-- 1. Email is NULL OR Phone is NULL.
+-- 2. Country is 'India'.
+-- 3. State is NOT NULL.
+-- 4. City is NOT Pune OR Mumbai.
+--
+-- Display Customer_ID, First_Name, Last_Name, Email, Phone, City, State and Country.
+--
+-- Sort by State ASC and Customer_ID DESC.
+-- =====================================================================================
+
+	SELECT Customer_ID , First_Name , Last_Name , Email , Phone , City , State , Country 
+    FROM 
+		Customers
+    WHERE 
+		(Email IS NULL OR Phone IS NULL)
+		AND Country = "India"
+		AND State IS NOT NULL
+		AND City NOT IN ("Pune" , "Mumbai")
+    ORDER BY 
+		State ASC ,
+		Customer_ID DESC; 
+
+-- =====================================================================================
+-- Q2. High-Value Customer Identification
+-- =====================================================================================
+-- Scenario: Marketing team wants to identify customers from selected high-priority regions.
+--
+-- Find customers who:
+-- 1. Belong to Maharashtra, Karnataka or Gujarat.
+-- 2. Are NOT from Pune, Mumbai or Bengaluru.
+-- 3. Registered between 2024-01-01 and 2025-12-31.
+--
+-- Display Customer_ID, First_Name, Last_Name, City, State and Registration_Date.
+--
+-- Display the 50 most recently registered customers.
+-- =====================================================================================
+
+	SELECT 
+		Customer_ID, First_Name, Last_Name, City, State, Registration_Date
+    FROM
+		Customers
+	WHERE
+		State IN ("Maharashtra", "Karnataka", "Gujarat")
+        AND City NOT IN ("Pune", "Mumbai", "Bengaluru")
+        AND Registration_Date BETWEEN "2024-01-01" AND "2025-12-31"
+	ORDER BY 
+		Registration_Date DESC
+	LIMIT
+		50;
+		
+-- =====================================================================================
+-- Q3. Product Inventory Risk Analysis
+-- =====================================================================================
+-- Scenario: Inventory management team wants to identify products that may require stock replenishment.
+--
+-- Find products where:
+-- 1. Stock_Quantity is less than 20.
+-- 2. Price is greater than 2,000.
+-- 3. Product_Status is 'Active'.
+-- 4. Product_Name is NOT NULL.
+--
+-- Display Product_ID, Product_Name, Category_ID, Price, Stock_Quantity and Product_Status.
+--
+-- Sort by Stock_Quantity ASC and Price DESC.
+-- =====================================================================================
+
+	SELECT * 
+		FROM Products
+	WHERE 
+		Stock_Quantity < 20
+        AND Price > 2000
+        AND Product_Status = "Active"
+        AND Product_Name IS NOT NULL
+	ORDER BY 
+		Stock_Quantity ASC, 
+        Price DESC;
+  
+-- =====================================================================================
+-- Q4. Employee Salary Audit
+-- =====================================================================================
+-- Scenario: HR department wants to investigate employee salary records.
+--
+-- Find employees who:
+-- 1. Belong to Sales, HR, Finance or Marketing.
+-- 2. Salary is greater than 50,000.
+-- 3. Job_Title is NOT NULL.
+-- 4. Hire_Date is NOT NULL.
+--
+-- Exclude employees from the HR department whose salary is below 75,000.
+--
+-- Display Employee_ID, First_Name, Last_Name, Department, Job_Title, Salary and Hire_Date.
+--
+-- Sort by Salary DESC.
+-- =====================================================================================
+
+	SELECT Employee_ID, First_Name, Last_Name, Department, Job_Title, Salary, Hire_Date
+	FROM
+		Employees
+	WHERE
+		Department IN ("Sales" ,"HR", "Finance", "Marketing")
+        AND  Salary > 50000  
+        AND Job_Title IS NOT NULL
+		AND Hire_Date IS NOT NULL
+        AND NOT (Department = "HR" AND Salary < 75000)
+	ORDER BY 
+		Salary DESC;
+    
+-- =====================================================================================
+-- Q5. Expensive Product Investigation
+-- =====================================================================================
+-- Scenario: Management wants to review expensive products.
+--
+-- Find products where:
+-- 1. Price is between 5,000 and 50,000.
+-- 2. Stock_Quantity is NOT between 10 and 100.
+-- 3. Product_Status is 'Active'.
+--
+-- Display Product_ID, Product_Name, Category_ID, Price and Stock_Quantity.
+--
+-- Show the top 30 products by Price DESC.
+-- =====================================================================================
+
+	SELECT * 
+    FROM Products
+	WHERE
+		Price Between 5000 and 50000
+        AND Stock_Quantity NOT BETWEEN 10 AND 100
+        AND Product_Status = "Active"
+	ORDER BY Price DESC
+	LIMIT 30;
+    
+-- =====================================================================================
+-- Q6. Payment Exception Investigation
+-- =====================================================================================
+-- Scenario: Finance team wants to investigate payment exceptions.
+--
+-- Find payments where:
+-- 1. Payment_Status is NOT 'Completed' OR Payment_Amount is NULL.
+-- 2. Payment_Method is NOT NULL.
+-- 3. Payment_Date is NOT NULL.
+--
+-- Sort by Payment_Date DESC.
+-- =====================================================================================
+
+	SELECT *
+    FROM Payments
+    WHERE 
+		(Payment_Status <> "Completed" OR Payment_Amount IS NULL)
+        AND Payment_Method IS NOT NULL
+        AND Payment_Date IS NOT NULL
+	ORDER BY Payment_Date DESC;
+		
+-- =====================================================================================
+-- Q7. Order Management Risk Analysis
+-- =====================================================================================
+-- Scenario: Operations team wants to investigate potentially problematic orders.
+--
+-- Find orders where:
+-- 1. Total_Amount is greater than 15,000.
+-- 2. Order_Status is NOT 'Cancelled'.
+-- 3. Shipping_City is NOT NULL.
+-- 4. Shipping_State is NOT NULL.
+--
+-- Exclude orders shipped to Pune and Mumbai.
+--
+-- Show the 25 highest-value orders.
+-- =====================================================================================
+
+	SELECT * 
+    FROM Orders
+    WHERE
+		Total_Amount > 15000
+        AND Order_Status <> "Cancelled"
+        AND Shipping_City IS NOT NULL
+        AND Shipping_State IS NOT NULL
+        AND Shipping_City NOT IN ("Pune" , "Mumbai")
+	ORDER BY Total_Amount DESC
+    LIMIT 25;
+
+
+-- =====================================================================================
+-- Q8. Customer Profile Segmentation
+-- =====================================================================================
+-- Scenario: Marketing team wants to create a targeted customer campaign.
+--
+-- Find customers who:
+-- 1. Are either Male or Female.
+-- 2. Belong to Maharashtra, Delhi or Karnataka.
+-- 3. Did NOT register during the first quarter of 2025.
+-- 4. Email is NOT NULL.
+-- 5. City is NOT NULL.
+--
+-- Display Customer_ID, First_Name, Last_Name,
+-- Gender, Email, City, State and Registration_Date.
+--
+-- Sort by Registration_Date ASC.
+-- =====================================================================================
+
+	SELECT *
+    FROM Customers
+    WHERE
+		Gender IN ("Male" , "Female")
+        AND State IN ("Maharashtra" , "Delhi" , "Karnataka")
+        AND Registration_Date NOT BETWEEN "2025-01-01" AND "2025-03-31"
+        AND Email IS NOT NULL
+        AND City IS NOT NULL
+	ORDER BY Registration_Date ASC;
+
+-- =====================================================================================
+-- Q9. Product Data Quality Audit
+-- =====================================================================================
+-- Scenario: E-Commerce data team wants to identify suspicious product records.
+--
+-- Find products where:
+-- 1. Product_Status is NULL OR Product_Name is NULL.
+-- 2. Category_ID is NOT NULL.
+--    OR Stock_Quantity is less than 5.
+-- =====================================================================================
+
+	SELECT * 
+    FROM Products
+    WHERE
+		(Product_Status IS NULL OR Product_Name IS NULL)
+        AND 
+        (Category_ID IS NULL OR Stock_Quantity < 5);
+        
+-- =====================================================================================
+-- Q10. Complex Business Filtering Challenge
+-- =====================================================================================
+-- Scenario: The Business Head wants a report of priority products.
+--
+-- Identify products satisfying the following conditions:
+-- 1. Price is between 3,000 and 30,000.
+-- 2. Stock_Quantity is less than 15 OR greater than 200.
+-- 3. Product_Status is 'Active'.
+-- 4. Category_ID is NOT NULL.
+--
+-- Sort by Price DESC, followed by Stock_Quantity ASC.
+--
+-- Display the top 20 records.
+-- =====================================================================================
+
+	SELECT *
+    FROM Products
+    WHERE
+		Price BETWEEN 3000 AND 30000
+        AND (Stock_Quantity < 15 OR Stock_Quantity > 200)
+        AND Product_Status = "Active"
+        AND Category_ID IS NOT NULL
+	ORDER BY
+		Price DESC,
+        Stock_Quantity ASC
+	LIMIT 20;
+
+-- =====================================================================================
