@@ -465,3 +465,68 @@
     ORDER BY Total_Amount DESC
     LIMIT 10;
     
+-- ======================================================================================
+-- Q.19 – Order Status Performance Analysis - Table: Orders
+-- 1. Display Order_Status.
+-- 2. Count the total orders for each Order_Status.
+-- 3. Calculate the total revenue for each Order_Status.
+-- 4. Calculate the average order value for each Order_Status.
+-- 5. Consider only orders with Total_Amount greater than 2000.
+-- 6. Exclude orders whose Order_Status is 'Cancelled'.
+-- 7. Display only statuses having more than 5 orders.
+-- 8. Display statuses whose average order value is greater than 5000.
+-- 9. Sort by total revenue in descending order.
+-- 10. Display the top 3 statuses.
+-- ======================================================================================
+
+	SELECT Order_Status,
+    COUNT(*) AS Total_Statuswise_Orders,
+    SUM(Total_Amount) AS Total_Statuswise_Revenue,
+    AVG(Total_Amount) AS Statuswise_Average
+    FROM Orders
+    WHERE Total_Amount > 2000
+    AND Order_Status <> "Cancelled"
+    GROUP BY Order_Status
+    HAVING COUNT(*) > 5
+    AND AVG(Total_Amount) > 5000
+    ORDER BY Total_Statuswise_Revenue DESC
+    LIMIT 3;
+
+-- ======================================================================================
+-- Q.20 – Employee Salary Distribution Analysis - Table: Employees
+-- 1. Display Department.
+-- 2. Display the minimum and maximum salary in each department.
+-- 3. Count employees in each department.
+-- 4. Consider only employees earning more than 25000.
+-- 5. Exclude employees from the 'Intern' department.
+-- 6. Display departments where the highest salary is above 60000.
+-- 7. Display departments having at least 2 employees.
+-- 8. Sort by highest salary in descending order.
+-- ======================================================================================
+    
+    SELECT Department,
+		COUNT(*) AS Total_Employees,
+		MIN(Salary) AS Minimum_Salary,
+		MAX(Salary) AS Maximum_Salary
+	FROM Employees	
+    WHERE Salary > 25000
+    AND Department <> "Intern"
+    GROUP BY Department
+    HAVING MAX(Salary) > 60000
+    AND COUNT(*) >= 2
+    ORDER BY Maximum_Salary DESC;
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
