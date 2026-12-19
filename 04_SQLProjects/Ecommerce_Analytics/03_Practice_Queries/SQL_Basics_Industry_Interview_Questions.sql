@@ -416,16 +416,52 @@
     LIMIT 5;
     
 -- ======================================================================================
--- Q.17 – Category-wise Product Price Analysis - Table: Products
--- 1. Display Category_ID.
--- 2. Calculate the total number of products in each category.
--- 3. Calculate the total price of products in each category.
--- 4. Consider only products with Price greater than 1000.
--- 5. Exclude products whose Product_Status is 'Discontinued'.
--- 6. Display only categories having more than 2 products.
--- 7. Display only categories where Total Price is greater than 10000.
--- 8. Sort the result by Total Price in descending order.
--- 9. Display the top 5 categories.
+-- Q.17 – Department-wise Salary Analysis - Table: Employees
+-- 1. Display Department.
+-- 2. Count the total employees in each department.
+-- 3. Calculate the average salary.
+-- 4. Calculate the highest salary in each department.
+-- 5. Consider only employees whose salary is greater than 25000.
+-- 6. Display departments having an average salary greater than 35000.
+-- 7. Display departments having at least 3 employees.
+-- 8. Sort by average salary in descending order.
 -- ======================================================================================
 
-	
+	SELECT Department,
+		COUNT(*) AS Total_Employees,
+        AVG(Salary) AS Average_Salary,
+        MAX(Salary) AS Highest_Salary
+	FROM Employees
+    WHERE Salary > 25000
+    GROUP BY Department
+    HAVING AVG(Salary) > 35000
+    AND COUNT(*) >= 3
+    ORDER BY Average_Salary DESC;
+    
+-- ======================================================================================
+-- Q.18 – Customer-wise Order Analysis - Table: Orders
+-- 1. Display Customer_ID.
+-- 2. Count the total number of orders for each customer.
+-- 3. Calculate the total Order_Amount for each customer.
+-- 4. Calculate the highest Order_Amount for each customer.
+-- 5. Consider only orders with Order_Amount greater than 1000.
+-- 6. Exclude orders whose Order_Status is 'Cancelled'.
+-- 7. Display customers having at least 2 orders.
+-- 8. Display customers whose total Order_Amount is greater than 10000.
+-- 9. Sort by total Order_Amount in descending order.
+-- 10. Display the top 10 customers.
+-- ======================================================================================
+
+	SELECT Customer_ID,
+		COUNT(*) AS Total_Order,
+		SUM(Total_Amount) AS Total_Amount,
+		MAX(Total_Amount) AS Maximum_Amount
+	FROM Orders
+    WHERE Total_Amount > 1000
+    AND Order_Status <> "Cancelled"
+    GROUP BY Customer_ID
+    HAVING Total_Order >= 2
+    AND Total_Amount > 10000
+    ORDER BY Total_Amount DESC
+    LIMIT 10;
+    
