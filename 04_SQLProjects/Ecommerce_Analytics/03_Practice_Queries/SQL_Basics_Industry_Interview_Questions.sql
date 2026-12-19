@@ -386,5 +386,46 @@
     HAVING MIN(SALARY) > 35000
     ORDER BY TOTAL_SALARY DESC
     LIMIT 3;
--- =====================================================================================
+    
+-- ======================================================================================
+-- Q.16 – Product Analysis - Table: Products
+-- 1. Display Category_ID.
+-- 2. Calculate the total number of products in each category.
+-- 3. Calculate the average product price.
+-- 4. Calculate the minimum and maximum product price.
+-- 5. Consider only products where Price is between 500 and 10000.
+-- 6. Exclude products whose Product_Status is 'Discontinued'.
+-- 7. Display only categories having more than 5 products.
+-- 8. Display only categories whose average product price is greater than 2000.
+-- 9. Sort the result by average product price in descending order.
+-- 10. Display only the top 5 categories.
+-- ======================================================================================
+ 
+	SELECT Category_ID,
+		COUNT(*) AS Total_Products,
+        AVG(Price) AS Average_Price,
+        MIN(Price) AS Minimum_Price,
+        MAX(Price) AS Maximum_Price
+	FROM Products
+    WHERE Price BETWEEN 500 AND 10000
+		AND Product_Status <> "Discontinued"
+    GROUP BY Category_ID
+		HAVING COUNT(*) > 2
+        AND AVG(Price) > 2000
+	ORDER BY Average_Pric DESC
+    LIMIT 5;
+    
+-- ======================================================================================
+-- Q.17 – Category-wise Product Price Analysis - Table: Products
+-- 1. Display Category_ID.
+-- 2. Calculate the total number of products in each category.
+-- 3. Calculate the total price of products in each category.
+-- 4. Consider only products with Price greater than 1000.
+-- 5. Exclude products whose Product_Status is 'Discontinued'.
+-- 6. Display only categories having more than 2 products.
+-- 7. Display only categories where Total Price is greater than 10000.
+-- 8. Sort the result by Total Price in descending order.
+-- 9. Display the top 5 categories.
+-- ======================================================================================
 
+	
