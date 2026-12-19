@@ -271,3 +271,120 @@
 	LIMIT 20;
 
 -- =====================================================================================
+-- Q11 – Employee Department Analysis
+-- Display department-wise employee details:
+-- 1. Consider employees whose salary is greater than ₹25,000.
+-- 2. Group employees department-wise.
+-- 3. Calculate total employees in each department.
+-- 4. Display only departments having more than 3 employees.
+-- 5. Sort by total employees (highest to lowest).
+-- Expected columns:
+-- Department
+-- Total_Employees
+-- =====================================================================================
+
+	SELECT 
+		DEPARTMENT,
+		COUNT(*) AS Total_Employees
+    FROM Employees
+    WHERE Salary > 25000
+    GROUP BY Department
+    HAVING COUNT(*) > 3
+    ORDER BY Total_Employees DESC;
+    
+-- =====================================================================================
+-- Q12 – Salary Analysis
+-- Display employees who:
+-- 1. Belong to HR, Finance or Marketing departments.
+-- 2. Have salary between ₹25,000 and ₹70,000.
+-- 3. Display unique department names.
+-- 4. Sort salary from highest to lowest.
+-- Expected columns:
+-- Employee_Name
+-- Department
+-- Salary
+-- =====================================================================================
+
+	SELECT First_NAME , DEPARTMENT , SALARY
+	FROM EMPLOYEES
+	WHERE SALARY BETWEEN 25000 AND 70000
+	AND DEPARTMENT IN ( "HR" , "FINANCE" , "MARKETING") 
+	ORDER BY SALARY DESC;
+    
+-- =====================================================================================
+-- Q13 – Department-wise Employee Analysis
+-- 1. Consider employees whose salary is greater than ₹30,000.
+-- 2. Group employees by Department.
+-- 3. Calculate average salary for each Department.
+-- 4. Display cities where average salary is greater than ₹40,000.
+-- 5. Sort by average salary descending.
+-- Expected columns:
+-- Department
+-- Average_Salary
+-- =====================================================================================
+	
+    SELECT Department,
+    AVG(SALARY) AS AVERAGE_SALARY
+	FROM EMPLOYEES
+	WHERE SALARY > 30000
+	GROUP BY Department
+	HAVING AVG(SALARY) > 40000
+	ORDER BY AVG(SALARY) DESC;
+    
+-- =====================================================================================
+-- Q14 – Department Salary Analysis
+-- 1. Consider employees whose salary is greater than ₹20,000.
+-- 2. Group employees department-wise.
+-- 3. Calculate minimum and maximum salary.
+-- 4. Display departments where maximum salary is greater than ₹60,000.
+-- 5. Show only the top 5 departments based on maximum salary.
+-- Expected columns:
+-- Department
+-- Minimum_Salary
+-- Maximum_Salary
+-- =====================================================================================
+
+	SELECT DEPARTMENT ,
+		MIN(SALARY) AS MINIMUM_SALARY,
+		MAX(SALARY) AS MAXIMUM_SALARY
+	FROM EMPLOYEES
+	WHERE SALARY > 20000
+	GROUP BY DEPARTMENT
+	HAVING
+		MAX(SALARY) > 60000
+	ORDER BY MAXIMUM_SALARY DESC
+	LIMIT 5;
+    
+-- =====================================================================================
+-- Q15 – Department Salary Analysis
+-- Write an SQL query to:
+-- 1. Select employees belonging to the departments HR, Finance, Sales, and Marketing.
+-- 2. Consider only employees whose salary is between ₹30,000 and ₹80,000.
+-- 3. Group the employees department-wise.
+-- 4. Calculate the following for each department:
+-- Total Salary
+-- Minimum Salary
+-- Maximum Salary
+-- 5. Display only those departments where the Minimum Salary is greater than ₹35,000.
+-- 6. Sort the results by Total Salary in descending order.
+-- 7. Display only the Top 3 departments.
+-- Expected Output Columns:
+-- Department
+-- Total_Salary
+-- Minimum_Salary
+-- Maximum_Salary
+-- =====================================================================================
+
+	SELECT DEPARTMENT,
+		SUM(SALARY) AS TOTAL_SALARY,
+		MIN(SALARY) AS MINIMUM_SALARY,
+		MAX(SALARY) AS MAXIMUM_SALARY
+    FROM EMPLOYEES
+		WHERE DEPARTMENT IN ("HR", "Finance" , "Sales" , "Marketing")
+		AND SALARY BETWEEN 30000 AND 80000
+    GROUP BY DEPARTMENT
+    HAVING MIN(SALARY) > 35000
+    ORDER BY TOTAL_SALARY DESC
+    LIMIT 3;
+-- =====================================================================================
+
