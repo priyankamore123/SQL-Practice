@@ -652,3 +652,45 @@
     AND Unit_Price <> 1500
     ORDER BY Product_ID ASC
     LIMIT 10;
+    
+-- ======================================================================================
+-- Q.26 – Return Records Investigation - Table: Returns
+-- 1. Display Return_ID, Order_Detail_ID, Return_Quantity, Return_Reason and Return_Status.
+-- 2. Include returns where Return_Status is "Approved" OR "Pending".
+-- 3. From these records, include only returns where Return_Quantity is greater than or equal to 2.
+-- 4. Exclude returns having Return_Reason as "Other".
+-- 5. Sort the results by Return_Quantity in descending order.
+-- 6. Display only the top 10 records.
+-- ======================================================================================
+
+	SELECT Return_ID, Order_Detail_ID, Return_Quantity, Return_Reason, Return_Status
+    FROM Returns
+    WHERE (Return_Status = "Approved" OR Return_Status = "Pending")
+		  AND
+          Return_Quantity >= 2
+          AND
+          Return_Reason <> "Other"
+	ORDER BY Return_Quantity DESC
+    LIMIT 10;
+	
+-- ======================================================================================
+-- Q.27 – State-wise Customer Distribution - Table: Customers
+-- 1. Display each State.
+-- 2. Calculate the total number of customers in each State.
+-- 3. Calculate the number of unique cities in each State.
+-- 4. Consider only customers whose Country is 'India'.
+-- 5. Display only States having customers from at least 5 different cities.
+-- 6. Sort the results by the number of unique cities in descending order.
+-- ======================================================================================
+
+	SELECT State, 
+		COUNT(*) AS Total_Customer,
+		COUNT(DISTINCT City) AS Unique_City
+	FROM customers
+    WHERE Country = "India"
+    GROUP BY State
+    HAVING COUNT(DISTINCT City) >=5
+    ORDER BY COUNT(DISTINCT City) DESC;
+    
+    
+	
