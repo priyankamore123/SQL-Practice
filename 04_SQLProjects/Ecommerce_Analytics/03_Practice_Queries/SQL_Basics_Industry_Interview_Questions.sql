@@ -590,17 +590,65 @@
     AND SUM(Payment_Amount) > 20000
     ORDER BY Total_Amount DESC;
 	
+-- ======================================================================================
+-- Q.24 – Return Reason Analysis - Table: Returns
+-- 1. Display each Return_Reason.
+-- 2. Calculate the total number of return records for each reason.
+-- 3. Calculate the total Return_Quantity for each reason.
+-- 4. Consider only records where Return_Status is 'Approved'.
+-- 5. Exclude return reasons having fewer than 10 returned units.
+-- 6. Display the results in descending order of total returned quantity.
+-- ======================================================================================
+
+	SELECT Return_Reason,
+		COUNT(*) AS Total_Returns,
+        SUM(Return_Quantity) AS Total_Return_Quantity
+	FROM Returns
+    WHERE Return_Status = "Approved"
+    GROUP BY Return_Reason
+    HAVING SUM(Return_Quantity) >= 10
+    ORDER BY Total_Return_Quantity DESC;
 	
+-- ======================================================================================
+-- Q.25 – Job Title Hiring Analysis - Table: Employees
+-- 1. Display each Job_Title.
+-- 2. Calculate the total number of employees hired for each Job_Title.
+-- 3. Calculate the average salary for each Job_Title.
+-- 4. Consider only employees hired on or after 1st January 2024.
+-- 5. Consider only employees whose Salary is greater than 30000.
+-- 6. Display only Job_Title groups having more than 2 employees.
+-- 7. Sort the results by average salary in descending order.
+-- ======================================================================================
 
+	SELECT Job_Title,
+		COUNT(Job_Title) AS Total_Employee,
+        AVG(Salary) AS Average_Slary
+	FROM Employees
+	WHERE Hire_Date >= "2024-01-01"
+    AND Salary > 30000
+    GROUP BY Job_Title
+    HAVING COUNT(Job_Title) > 2
+    ORDER BY Average_Slary DESC;
+    
+-- ======================================================================================
+-- Q.26 – Product Purchase Pattern Analysis - Table: Order_Details
+-- 1. Display unique Product_ID values.
+-- 2. Include products where Quantity is greater than or equal to 5
+--    AND Unit_Price is less than 500.
+-- 3. OR include products where Quantity is exactly 1
+--    AND Unit_Price is greater than 1000.
+-- 4. Exclude records where Unit_Price is 1500.
+-- 5. Display Product_ID in ascending order.
+-- 6. Display only the first 10 results.
+-- ======================================================================================
 
-
-
-
-
-
-
-
-
-
-
-
+	SELECT DISTINCT Product_ID
+    FROM Order_details
+    WHERE  (
+			(Quantity >= 5 AND Unit_Price < 500)
+			OR 
+			(Quantity = 1 AND Unit_Price > 1000)
+			)
+    AND Unit_Price <> 1500
+    ORDER BY Product_ID ASC
+    LIMIT 10;
