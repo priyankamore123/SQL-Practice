@@ -566,6 +566,29 @@
 	HAVING	COUNT(*) > 5 
     AND AVG(Total_Amount) > 5000
     ORDER BY StatusWise_OrderAmount DESC;
+    
+-- ======================================================================================
+-- Q.23 – Payment Method Performance Analysis - Table: Payments
+-- 1. Display Payment_Method.
+-- 2. Calculate the total number of payments for each payment method.
+-- 3. Calculate the total Payment_Amount for each payment method.
+-- 4. Calculate the average Payment_Amount for each payment method.
+-- 5. Consider only payments where Payment_Amount is greater than 1000.
+-- 6. Display payment methods having more than 5 qualifying payments.
+-- 7. Display payment methods where total payment amount exceeds 20000.
+-- 8. Sort by total payment amount in descending order.
+-- ======================================================================================
+
+	SELECT Payment_Method,
+			COUNT(*) AS Total_Payments,
+            SUM(Payment_Amount) AS Total_Amount,
+            AVG(Payment_Amount) AS Average_Amount
+	FROM Payments
+    WHERE Payment_Amount > 1000
+    GROUP BY Payment_Method
+    HAVING COUNT(*) > 5
+    AND SUM(Payment_Amount) > 20000
+    ORDER BY Total_Amount DESC;
 	
 	
 
