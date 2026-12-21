@@ -516,7 +516,58 @@
     AND COUNT(*) >= 2
     ORDER BY Maximum_Salary DESC;
     
+-- ======================================================================================
+-- Q.21 – Product Demand Analysis - Table: Order_Details
+-- 1. Display Product_ID.
+-- 2. Calculate the total quantity sold for each product.
+-- 3. Calculate the total sales value for each product using Quantity and Unit_Price.
+-- 4. Consider only records where Quantity is greater than 2.
+-- 5. Consider only records where Unit_Price is greater than 500.
+-- 6. Display products having a total quantity sold greater than 10.
+-- 7. Display products whose total sales value exceeds 15000.
+-- 8. Sort by total sales value in descending order.
+-- 9. Display the top 5 products.
+-- ======================================================================================
 
+	SELECT Product_ID,
+		SUM(Quantity) AS TotalSold_Quantity,
+        SUM(Quantity * Unit_Price) AS TotalSales_Value
+	FROM Order_Details 
+    WHERE Quantity > 2 
+    AND Unit_Price > 500
+    GROUP BY Product_ID
+    HAVING SUM(Quantity) > 10
+    AND TotalSales_Value > 15000
+    ORDER BY TotalSales_Value DESC
+    LIMIT 5;
+
+-- ======================================================================================
+-- Q.22 – Order Value Distribution Analysis - Table: Orders
+-- 1. Display Order_Status.
+-- 2. Calculate the total number of orders for each order status.
+-- 3. Calculate the average order amount for each order status.
+-- 4. Find the minimum and maximum order amount for each status.
+-- 5. Consider only orders where Total_Amount is greater than 2000.
+-- 6. Exclude orders with "Cancelled" status.
+-- 7. Display only statuses having more than 5 qualifying orders.
+-- 8. Display only statuses where the average order amount is greater than 5000.
+-- 9. Sort by average order amount in descending order.
+-- ======================================================================================
+		
+	SELECT Order_Status,
+		COUNT(*) AS TotalStatusWise_Orders,
+		AVG(Total_Amount) AS StatusWise_OrderAmount,
+        MIN(Total_Amount) AS Minimum_OrderAmount,
+        MAX(Total_Amount) AS Maximum_OrderAmount
+	FROM Orders
+    WHERE Total_Amount > 2000
+    AND Order_Status <> "Cancelled" 
+    GROUP BY Order_Status
+	HAVING	COUNT(*) > 5 
+    AND AVG(Total_Amount) > 5000
+    ORDER BY StatusWise_OrderAmount DESC;
+	
+	
 
 
 
