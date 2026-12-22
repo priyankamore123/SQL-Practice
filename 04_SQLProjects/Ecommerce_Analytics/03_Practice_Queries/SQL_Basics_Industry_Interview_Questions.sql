@@ -692,5 +692,34 @@
     HAVING COUNT(DISTINCT City) >=5
     ORDER BY COUNT(DISTINCT City) DESC;
     
+-- ======================================================================================
+-- Q.28 – Indian Customer Order Analysis - Table: Orders
+-- 1. Consider only orders where Order_Status is not 'Cancelled'.
+-- 2. Consider orders with Total_Amount greater than 1000 and less than 50000.
+-- 3. Group the data customer-wise.
+-- 4. Display Customer_ID, total number of orders, total order amount,
+--    average order amount and maximum order amount.
+-- 5. Display only customers having at least 2 orders.
+-- 6. The total order amount must be greater than 10000.
+-- 7. Sort the results by total order amount in descending order.
+-- 8. Display only the top 10 customers.
+-- ======================================================================================
+
+	SELECT Customer_ID,
+		COUNT(Order_ID) AS Total_Orders,
+		SUM(Total_Amount) AS Total_Amount,
+		AVG(Total_Amount) AS Average_Amount,
+		MAX(Total_Amount) AS Maximum_Amount
+	FROM Orders
+    WHERE Order_Status <> "Cancelled"
+    AND (Total_Amount > 1000 AND Total_Amount < 50000)
+    GROUP BY Customer_ID
+    HAVING COUNT(Order_ID) >= 2
+    AND SUM(Total_Amount) > 10000
+    ORDER BY Total_Amount DESC
+    LIMIT 10;
+	
+    
+    
     
 	
