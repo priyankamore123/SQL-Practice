@@ -3,7 +3,8 @@
 -- File Name    : 04_SQL_Basics_Industry_Interview_Questions.sql
 -- Purpose      : Industry-Level SQL Practice and Interview Preparation
 -- Database     : Ecommerce_Analytics
--- Topics       : SELECT, FROM, WHERE, AND, OR, NOT, ORDER BY, LIMIT, DISTINCT
+-- Topics       : SELECT, FROM, WHERE, AND, OR, NOT, ORDER BY, LIMIT, DISTINCT, GROUP BY , 
+-- Aggregate Functions ,Having , LIMIT .
 -- =====================================================================================
 -- SELECT DATABASE
 -- =====================================================================================
