@@ -1,0 +1,12 @@
+-- =====================================================================================
+-- Project      : Ecommerce Analytics
+-- File Name    : 05_SQL_JOINS_Industry_Interview_Questions.sql
+-- Purpose      : Industry-Level SQL JOIN Practice and Interview Preparation
+-- Database     : Ecommerce_Analytics
+-- Topics       : JOIN Fundamentals, Primary Key, Foreign Key, INNER JOIN, LEFT JOIN,
+--                RIGHT JOIN, FULL OUTER JOIN, SELF JOIN, CROSS JOIN,
+--                Multiple-Table JOIN, JOIN with WHERE, JOIN with GROUP BY,
+--                JOIN with HAVING, JOIN with Aggregate Functions.
+-- =====================================================================================
+-- SELECT DATABASE
+-- =====================================================================================
